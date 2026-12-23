@@ -1,3 +1,7 @@
+
+
+https://github.com/user-attachments/assets/253375b7-6a87-4f7b-b3b2-a0d2192cb006
+
 ![Flashcards for Tern](assets/banner.webp)
 
 Review flashcards in a [Tern](https://stencil.so/tern) pane. Keep your cards in Tern, work directly from an Obsidian vault, or study an Anki deck.
