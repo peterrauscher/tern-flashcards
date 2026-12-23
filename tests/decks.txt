@@ -1,0 +1,100 @@
+# Import the bundled cards, pin a deck, and keep the selection as it moves.
+size 1120 636
+palette "Open Flashcards"
+key Enter
+plugins expect "Start a deck"
+click "[data-id='main.home.start.demo']"
+plugins expect "Imported 24 cards"
+key Down
+plugins expect "Eclipses"
+key Down
+plugins expect "Meteors"
+key Down
+plugins expect "Moon"
+key p
+expect-node "[data-id='main.home.decks.d2'][aria-selected='true']"
+plugins expect "Unpin"
+shot pinned
+
+# Rate a card in another deck. Last reviewed sorts it just below the pin.
+key Down
+plugins expect "Eclipses"
+key Down
+plugins expect "Meteors"
+key Enter
+plugins expect "shooting star"
+key Space
+plugins expect "streak of light"
+key 3
+plugins expect "survives the trip"
+key Escape
+plugins expect "Meteors"
+click "[data-id='main.home.section.order.sort'] .sf-menu-trigger"
+click ".sf-menu-item[data-act='recent']"
+expect-node "[data-id='main.home.decks.d3'][aria-selected='true']"
+shot recent
+
+# Undoing a rating leaves the most recently studied deck in place.
+key Down
+plugins expect "Eclipses"
+key Enter
+plugins expect "casts the shadow"
+key Space
+plugins expect "Earth"
+key 3
+plugins expect "solar eclipse"
+key u
+plugins expect "Rating undone"
+key Escape
+plugins expect "Eclipses"
+expect-node "[data-id='main.home.decks.d4'][aria-selected='true']"
+close
+tab new
+palette "Open Flashcards"
+key Enter
+plugins expect "Flashcards"
+key Down
+plugins expect "Moon"
+plugins expect "Unpin"
+key Down
+plugins expect "Meteors"
+shot reopened
+
+# Meteors and Eclipses have equal size but different ready counts.
+click "[data-id='main.home.section.order.sort'] .sf-menu-trigger"
+click ".sf-menu-item[data-act='due']"
+expect-node "[data-id='main.home.decks.d6'][aria-selected='true']"
+key Up
+plugins expect "Eclipses"
+key Enter
+plugins expect "casts the shadow"
+key Space
+plugins expect "Earth"
+key 4
+plugins expect "solar eclipse"
+key Space
+plugins expect "new moon"
+key 4
+plugins expect "every month"
+key Escape
+plugins expect "Eclipses"
+expect-node "[data-id='main.home.decks.d6'][aria-selected='true']"
+key Up
+plugins expect "Meteors"
+click "[data-id='main.home.section.order.pin']"
+expect-node "[data-id='main.home.decks.d3'][aria-selected='true']"
+click "[data-id='main.home.section.order.sort'] .sf-menu-trigger"
+click ".sf-menu-item[data-act='total']"
+expect-node "[data-id='main.home.decks.d3'][aria-selected='true']"
+key p
+expect-node "[data-id='main.home.decks.d6'][aria-selected='true']"
+click "[data-id='main.home.section.order.sort'] .sf-menu-trigger"
+click ".sf-menu-item[data-act='name']"
+expect-node "[data-id='main.home.decks.d4'][aria-selected='true']"
+key Up
+plugins expect "Eclipses"
+key Up
+plugins expect "Moon"
+key p
+expect-node "[data-id='main.home.decks.d4'][aria-selected='true']"
+shot alphabetical

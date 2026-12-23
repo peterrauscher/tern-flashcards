@@ -1,0 +1,72 @@
+# Review a card, undo a rating, and confirm persistence after reopening.
+palette "Open Flashcards"
+key Enter
+plugins expect "Flashcards"
+shot home
+
+# Create a card through Front, Back, and Deck with Tab.
+key a
+plugins expect "Front"
+type "Capital of France"
+key Tab
+type "Paris"
+key Tab
+key Enter
+plugins expect "Flashcards"
+shot home-card
+
+# Review the new card from All decks.
+key r
+plugins expect "Show answer"
+plugins expect "Capital of France"
+shot review-front
+
+key Space
+plugins expect "Paris"
+shot review-back
+
+key 3
+plugins expect "Session complete"
+shot done
+
+# Undo the rating and grade the card Easy.
+key u
+plugins expect "Capital of France"
+key Space
+plugins expect "Paris"
+shot review-undone
+key 4
+plugins expect "Session complete"
+key Enter
+plugins expect "Flashcards"
+
+# Close and reopen the block: card and schedule persist.
+close
+tab new
+palette "Open Flashcards"
+key Enter
+plugins expect "Flashcards"
+key r
+plugins expect "Session complete"
+key Enter
+plugins expect "Flashcards"
+key b
+plugins expect "Browse"
+expect-node "[data-id='main.browse.list.c1']"
+shot reopened-browse
+click "[data-id='main.browse.list.c1']"
+plugins expect "Capital of France"
+plugins expect "Paris"
+key Escape
+plugins expect "Browse"
+
+# Search and open the card to confirm the back persisted too.
+key /
+plugins expect "Search"
+type "Capital of France"
+key Enter
+plugins expect "Browse"
+key Enter
+plugins expect "Back"
+plugins expect "Paris"
+shot reopened-card

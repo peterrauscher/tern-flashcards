@@ -1,0 +1,13 @@
+schema = 1
+id = "tern-anki"
+name = "Flashcards"
+version = "1.2.0"
+description = "Review flashcards with spaced repetition, sync Markdown notes and Obsidian vaults, and study or export Anki decks."
+icon = "box"
+host = "host.luau"
+window = "window.luau"
+styles = ["styles.css"]
+
+[[blocks]]
+id = "cards"
+title = "Flashcards"

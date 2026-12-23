@@ -1,0 +1,73 @@
+# Import Markdown with old, future, and duplicate cards, then reimport it.
+palette "Open Flashcards"
+key Enter
+plugins expect "Flashcards"
+
+key i
+plugins expect "Import"
+type "Old card::Old answer"
+key Shift+Enter
+type "<!--SR:!2020-01-01,4,250-->"
+key Shift+Enter
+type "Old card::Old answer"
+key Shift+Enter
+type "Future card::Future answer"
+key Shift+Enter
+type "<!--SR:!2099-01-01,4,250-->"
+key Enter
+plugins expect "Flashcards"
+shot import-home
+
+# Only the old due card is in the queue; the future card waits and the
+# within-batch duplicate is skipped.
+key r
+plugins expect "Show answer"
+plugins expect "Old card"
+shot import-review-front
+key Space
+plugins expect "Old answer"
+shot import-review-back
+key 3
+plugins expect "Session complete"
+shot import-done
+
+# Both distinct cards exist in the collection.
+key Enter
+plugins expect "Flashcards"
+key b
+plugins expect "Browse"
+expect-node "[data-id='main.browse.list.c1']"
+expect-node "[data-id='main.browse.list.c2']"
+shot import-browse
+click "[data-id='main.browse.list.c1']"
+plugins expect "Old card"
+plugins expect "Old answer"
+key Escape
+plugins expect "Browse"
+click "[data-id='main.browse.list.c2']"
+plugins expect "Future card"
+plugins expect "Future answer"
+key Escape
+plugins expect "Browse"
+key Escape
+plugins expect "Flashcards"
+
+# Reimporting the same Markdown adds nothing and keeps the old card's progress.
+key i
+plugins expect "Import"
+type "Old card::Old answer"
+key Shift+Enter
+type "<!--SR:!2020-01-01,4,250-->"
+key Shift+Enter
+type "Old card::Old answer"
+key Shift+Enter
+type "Future card::Future answer"
+key Shift+Enter
+type "<!--SR:!2099-01-01,4,250-->"
+key Enter
+plugins expect "Flashcards"
+shot reimport-home
+
+key r
+plugins expect "Session complete"
+shot reimport-done

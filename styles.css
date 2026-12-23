@@ -1,0 +1,220 @@
+/* Size to the split pane, not to the window surrounding it. */
+.sf-region[data-surface='plugin.tern-anki.cards'] {
+	--fc-measure: 78ch;
+	container: flashcards / inline-size;
+	font-variant-numeric: tabular-nums;
+}
+
+.sf-region[data-surface='plugin.tern-anki.cards'] > .sf {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: var(--fc-measure);
+	min-width: 0;
+	margin-inline: auto;
+}
+
+.sf-region[data-surface='plugin.tern-anki.cards'] .sf-text {
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+[data-role='plugin.tern-anki.head'] {
+	min-height: 32px;
+	padding-bottom: 10px;
+	border-bottom: 1px solid var(--l1);
+}
+
+[data-role='plugin.tern-anki.heading'] .sf-t-title {
+	font-size: 1.23em;
+	font-weight: 600;
+	letter-spacing: -0.3px;
+}
+
+[data-role='plugin.tern-anki.tools'] { margin-left: auto; }
+
+/* Overview and selection share a single column. */
+[data-role='plugin.tern-anki.overview'] { gap: 16px; }
+[data-role='plugin.tern-anki.scope'] .sf-t-strong { font-size: 1.15em; }
+
+/* The native strip clips its negative margin to hide wrapped separators.
+   With one grid row, remove both and omit just the first separator. */
+[data-role='plugin.tern-anki.overview'] .sf-stats {
+	margin: 0;
+	clip-path: none;
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+[data-role='plugin.tern-anki.overview'] .sf-stat {
+	min-width: 0;
+	max-width: none;
+}
+
+[data-role='plugin.tern-anki.overview'] .sf-stat:first-child {
+	padding-left: 0;
+	border-left: 0;
+}
+
+[data-role='plugin.tern-anki.overview'] .sf-stat-value {
+	font-size: 1.85em;
+	line-height: 1.25;
+	letter-spacing: -0.5px;
+}
+
+[data-role='plugin.tern-anki.section'] {
+	margin-top: 18px;
+	padding: 12px 8px 2px;
+	border-top: 1px solid var(--l1);
+}
+
+[data-role='plugin.tern-anki.filter'] { font-size: 0.95em; }
+
+.sf-main[data-surface='plugin.tern-anki.cards'] .sf-list {
+	--sf-row: max(34px, calc(var(--sf-lh) + 6px));
+}
+
+.sf-main[data-surface='plugin.tern-anki.cards'] .sf-item {
+	min-height: var(--sf-row);
+	border-radius: var(--r-ctl);
+}
+
+.sf-main[data-surface='plugin.tern-anki.cards'] .sf-item.sel {
+	background: var(--accent-tint);
+}
+
+.sf-main[data-surface='plugin.tern-anki.cards'] .sf-item.sel .sf-item-label {
+	font-weight: 600;
+}
+
+
+/* Give text fields room without changing native caret or selection metrics. */
+[data-role='plugin.tern-anki.form'] > .sf-editor + .sf-text { margin-top: 12px; }
+[data-role='plugin.tern-anki.form'] .sf-editor:not(.focused) .sf-caret { opacity: 0; }
+[data-role='plugin.tern-anki.form'] > [data-role='plugin.tern-anki.actions'] { margin-top: 12px; }
+
+[data-role='plugin.tern-anki.connection'] {
+	margin-top: 16px;
+	padding-top: 14px;
+	border-top: 1px solid var(--l1);
+}
+
+[data-role='plugin.tern-anki.help'] { margin-top: 10px; }
+[data-role='plugin.tern-anki.help'], [data-role='plugin.tern-anki.connection'] { line-height: 1.55; }
+
+[data-role='plugin.tern-anki.help'] .sf-t-muted,
+[data-role='plugin.tern-anki.connection'] .sf-t-muted { color: var(--t2); }
+
+[data-role='plugin.tern-anki.start'], [data-role='plugin.tern-anki.finish'] { justify-content: center; }
+
+.sf-main[data-surface='plugin.tern-anki.cards'] .sf-empty {
+	padding: 44px 8px 4px;
+}
+.sf-main[data-surface='plugin.tern-anki.cards'] .sf-empty-title {
+	font-size: 1.4em;
+	line-height: 1.4;
+	letter-spacing: -0.3px;
+}
+.sf-main[data-surface='plugin.tern-anki.cards'] .sf-empty-text {
+	max-width: 42ch;
+	line-height: 1.5;
+	color: var(--t2);
+}
+
+/* Keep the front in place on reveal. Center prose, never code or lists. */
+[data-role='plugin.tern-anki.context'] {
+	margin-top: 24px;
+	text-align: center;
+}
+
+[data-role='plugin.tern-anki.faces'] {
+	box-sizing: border-box;
+	min-width: 0;
+	padding: 0 3% 28px;
+	gap: 20px;
+	overflow-wrap: anywhere;
+}
+
+[data-role='plugin.tern-anki.question'], [data-role='plugin.tern-anki.answer'] {
+	min-width: 0;
+	font-size: 1.32em;
+	line-height: 1.55;
+}
+
+[data-role='plugin.tern-anki.question'] {
+	font-size: 1.65em;
+	line-height: 1.4;
+	letter-spacing: -0.25px;
+	padding-block: 14px;
+}
+
+[data-role='plugin.tern-anki.faces'] [data-role='plugin.tern-anki.prose'] {
+	font-size: 1.2em;
+	line-height: 1.6;
+}
+
+[data-role='plugin.tern-anki.faces'] .sf-md:not([data-role='plugin.tern-anki.prose']) > .md > p {
+	text-align: center;
+	text-wrap: pretty;
+}
+
+/* All four ratings have equal weight. Keep the dock usable on long answers. */
+[data-role='plugin.tern-anki.reveal'], [data-role='plugin.tern-anki.grades'] {
+	box-sizing: border-box;
+	width: 100%;
+	min-height: 64px;
+	padding-top: 6px;
+	justify-content: center;
+}
+
+.sf-dock[data-surface='plugin.tern-anki.cards'] [data-role='plugin.tern-anki.grades'] {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 8px;
+}
+
+[data-role='plugin.tern-anki.foot'] .sf-button {
+	width: 100%;
+	min-height: 38px;
+	align-self: stretch;
+	justify-content: center;
+}
+
+[data-role='plugin.tern-anki.reveal'] .sf-button { max-width: 24ch; }
+[data-role='plugin.tern-anki.interval'] { text-align: center; }
+[data-role='plugin.tern-anki.interval'] .sf-t-muted { color: var(--t2); }
+
+[data-role='plugin.tern-anki.foot']:has([data-role='plugin.tern-anki.grades']) [data-role='plugin.tern-anki.feedback'],
+[data-role='plugin.tern-anki.foot']:has([data-role='plugin.tern-anki.reveal']) [data-role='plugin.tern-anki.feedback'] {
+	text-align: center;
+}
+
+[data-role='plugin.tern-anki.feedback'], [data-role='plugin.tern-anki.legend'] {
+	font-size: 0.95em;
+	line-height: 1.7;
+}
+
+[data-role='plugin.tern-anki.reason'] { flex: 1; }
+
+@container flashcards (width < 430px) {
+	[data-role='plugin.tern-anki.browse'] [data-role='plugin.tern-anki.actions']:has(> :nth-child(4)) {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+	[data-role='plugin.tern-anki.browse'] [data-role='plugin.tern-anki.actions'] .sf-button {
+		justify-content: center;
+	}
+}
+
+@container flashcards (width < 360px) {
+	[data-role='plugin.tern-anki.order'] .sf-kbd { display: none; }
+	[data-role='plugin.tern-anki.section'] { padding-inline: 0; }
+	.sf-dock[data-surface='plugin.tern-anki.cards'] [data-role='plugin.tern-anki.grades'] {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+	[data-role='plugin.tern-anki.context'] { margin-top: 6px; }
+	[data-role='plugin.tern-anki.question'] { font-size: 1.4em; }
+	[data-role='plugin.tern-anki.overview'] .sf-stat { padding-inline: 6px; }
+	[data-role='plugin.tern-anki.overview'] .sf-stat:first-child { padding-left: 0; }
+	[data-role='plugin.tern-anki.actions'] .sf-button { padding-inline: 8px; }
+	[data-role='plugin.tern-anki.overview'] .sf-button:not(.accent) .sf-kbd { display: none; }
+}

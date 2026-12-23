@@ -1,0 +1,108 @@
+# Create cards in a deck, browse, search, edit, delete, and review the rest.
+palette "Open Flashcards"
+key Enter
+plugins expect "Flashcards"
+
+# Card one: Front -> Back -> Deck with Tab, replacing Default.
+key a
+plugins expect "Front"
+type "Alpha"
+key Tab
+type "uno"
+key Tab
+key Backspace
+key Backspace
+key Backspace
+key Backspace
+key Backspace
+key Backspace
+key Backspace
+type "Spanish"
+key Enter
+plugins expect "Flashcards"
+shot manage-home-deck
+
+# Card two in the same deck, whatever row is selected.
+key a
+plugins expect "Front"
+type "Beta"
+key Tab
+type "dos"
+key Tab
+key Backspace
+key Backspace
+key Backspace
+key Backspace
+key Backspace
+key Backspace
+key Backspace
+type "Spanish"
+key Enter
+plugins expect "Flashcards"
+
+key b
+plugins expect "Browse"
+expect-node "[data-id='main.browse.list.c1']"
+expect-node "[data-id='main.browse.list.c2']"
+shot manage-browse
+click "[data-id='main.browse.list.c1']"
+plugins expect "Alpha"
+plugins expect "uno"
+key Escape
+plugins expect "Browse"
+click "[data-id='main.browse.list.c2']"
+plugins expect "Beta"
+plugins expect "dos"
+key Escape
+plugins expect "Browse"
+
+# Search narrows the list to Beta; edit both fields.
+key /
+plugins expect "Search"
+type "Beta"
+key Enter
+plugins expect "Browse"
+key Enter
+plugins expect "Front"
+type "-edited"
+key Tab
+type "-back"
+key Enter
+plugins expect "Browse"
+key Enter
+plugins expect "Beta-edited"
+key Escape
+plugins expect "Browse"
+shot manage-edited
+
+# The query and selection stay put; Back persisted.
+key Enter
+plugins expect "Back"
+plugins expect "dos-back"
+shot manage-edit-back
+key Escape
+plugins expect "Browse"
+
+# Delete needs confirmation; Escape cancels, y deletes.
+key d
+plugins expect "Delete card"
+shot manage-confirm
+key Escape
+plugins expect "Browse"
+key d
+plugins expect "Delete card"
+key y
+plugins expect "Browse"
+shot manage-deleted
+
+# Only Alpha remains, so reviewing and grading it reaches Session complete.
+key Escape
+plugins expect "Flashcards"
+key r
+plugins expect "Alpha"
+plugins expect "Show answer"
+key Space
+plugins expect "uno"
+key 3
+plugins expect "Session complete"
+shot manage-done

@@ -1,0 +1,10 @@
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+tern.d.luau
+.tern-origin.json
+*.apkg
+*.colpkg
+*.anki2
